@@ -4,10 +4,13 @@ window.Views = window.Views || {};
 (function () {
   const logo = () =>
     '<a href="#/" class="flex items-center gap-2.5">' +
-      '<span class="logo-mark grid place-items-center w-9 h-9 rounded-xl text-white shadow-sm">' +
-        U.icon('trending-up', 'w-[18px] h-[18px]') +
+      '<span class="logo-mark grid place-items-center w-9 h-9 rounded-xl shadow-sm">' +
+        '<img src="assets/logo-mark.svg" alt="Logo HargaUMKM" width="36" height="36">' +
       '</span>' +
-      '<span class="font-extrabold tracking-tight text-[17px] text-slate-900">Harga<span class="text-brand-600">UMKM</span></span>' +
+      '<span class="flex flex-col leading-none">' +
+        '<span class="font-extrabold tracking-tight text-[17px] text-slate-900">Harga<span class="text-brand-600">UMKM</span></span>' +
+        '<span class="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-slate-400">Asisten Harga Jual</span>' +
+      '</span>' +
     '</a>';
 
   const brandPanel = () =>
@@ -16,8 +19,13 @@ window.Views = window.Views || {};
       '<div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-brand-500/20 blur-3xl"></div>' +
       '<div class="relative">' +
         '<a href="#/" class="flex items-center gap-2.5">' +
-          '<span class="grid place-items-center w-9 h-9 rounded-xl bg-white/10 border border-white/15 text-white">' + U.icon('trending-up', 'w-[18px] h-[18px]') + '</span>' +
-          '<span class="font-extrabold tracking-tight text-[17px]">Harga<span class="text-brand-300">UMKM</span></span>' +
+          '<span class="logo-mark grid place-items-center w-9 h-9 rounded-xl shadow-sm">' +
+            '<img src="assets/logo-mark.svg" alt="Logo HargaUMKM" width="36" height="36">' +
+          '</span>' +
+          '<span class="flex flex-col leading-none">' +
+            '<span class="font-extrabold tracking-tight text-[17px]">Harga<span class="text-brand-300">UMKM</span></span>' +
+            '<span class="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-blue-200/60">Asisten Harga Jual</span>' +
+          '</span>' +
         '</a>' +
       '</div>' +
       '<div class="relative max-w-[440px]">' +

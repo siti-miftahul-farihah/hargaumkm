@@ -4,11 +4,14 @@ window.Views = window.Views || {};
 (function () {
   const logo = (light) =>
     '<a href="#/" class="flex items-center gap-2.5">' +
-      '<span class="logo-mark grid place-items-center w-9 h-9 rounded-xl text-white shadow-sm">' +
-        U.icon('trending-up', 'w-[18px] h-[18px]') +
+      '<span class="logo-mark grid place-items-center w-9 h-9 rounded-xl shadow-sm">' +
+        '<img src="assets/logo-mark.svg" alt="Logo HargaUMKM" width="36" height="36">' +
       '</span>' +
-      '<span class="font-extrabold tracking-tight text-[17px] ' + (light ? 'text-white' : 'text-slate-900') + '">' +
-        'Harga<span class="' + (light ? 'text-brand-300' : 'text-brand-600') + '">UMKM</span>' +
+      '<span class="flex flex-col leading-none">' +
+        '<span class="font-extrabold tracking-tight text-[17px] ' + (light ? 'text-white' : 'text-slate-900') + '">' +
+          'Harga<span class="' + (light ? 'text-brand-300' : 'text-brand-600') + '">UMKM</span>' +
+        '</span>' +
+        '<span class="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.14em] ' + (light ? 'text-blue-200/60' : 'text-slate-400') + '">Asisten Harga Jual</span>' +
       '</span>' +
     '</a>';
 

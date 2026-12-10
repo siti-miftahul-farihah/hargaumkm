@@ -104,8 +104,13 @@ window.UI = (function () {
       '<aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 w-[264px] bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">' +
         '<div class="h-16 px-4 flex items-center justify-between border-b border-slate-100 shrink-0">' +
           '<a href="#/app/beranda" class="flex items-center gap-2.5">' +
-            '<span class="logo-mark grid place-items-center w-9 h-9 rounded-xl text-white shadow-sm">' + U.icon('trending-up', 'w-[18px] h-[18px]') + '</span>' +
-            '<span class="font-extrabold tracking-tight text-[17px] text-slate-900">Harga<span class="text-brand-600">UMKM</span></span>' +
+            '<span class="logo-mark grid place-items-center w-9 h-9 rounded-xl shadow-sm">' +
+              '<img src="assets/logo-mark.svg" alt="Logo HargaUMKM" width="36" height="36">' +
+            '</span>' +
+            '<span class="flex flex-col leading-none">' +
+              '<span class="font-extrabold tracking-tight text-[17px] text-slate-900">Harga<span class="text-brand-600">UMKM</span></span>' +
+              '<span class="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-slate-400">Asisten Harga Jual</span>' +
+            '</span>' +
           '</a>' +
           '<button class="lg:hidden icon-btn !w-9 !h-9" data-action="close-menu" aria-label="Tutup menu">' + U.icon('x', 'w-4 h-4') + '</button>' +
         '</div>' +
@@ -134,6 +139,11 @@ window.UI = (function () {
       '<header class="app-topbar sticky top-0 z-30 bg-white/85 backdrop-blur border-b border-slate-200/80 no-print">' +
         '<div class="h-16 px-4 sm:px-6 lg:px-8 flex items-center gap-3">' +
           '<button class="lg:hidden icon-btn" data-action="open-menu" aria-label="Buka menu">' + U.icon('menu', 'w-5 h-5') + '</button>' +
+          '<a href="#/app/beranda" class="lg:hidden shrink-0" aria-label="HargaUMKM">' +
+            '<span class="logo-mark grid place-items-center w-7 h-7 rounded-lg">' +
+              '<img src="assets/logo-mark.svg" alt="Logo HargaUMKM" width="28" height="28">' +
+            '</span>' +
+          '</a>' +
           '<div class="min-w-0">' +
             '<p class="text-[10px] uppercase tracking-[0.12em] text-slate-400 font-bold">HargaUMKM</p>' +
             '<h1 class="text-sm sm:text-[15px] font-bold text-slate-900 truncate leading-tight">' + U.esc(title) + '</h1>' +
