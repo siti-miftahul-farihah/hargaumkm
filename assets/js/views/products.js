@@ -174,11 +174,13 @@ window.Views = window.Views || {};
       (!p.materialMethod && activeMaterials.length > 0 &&
         Math.abs(materialSummary.usedTotal - (Number(p.modal) || 0)) <= 1);
     const qtyText = (v) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 3 }).format(Number(v) || 0);
-    const targetLabel = p.targetProfitTotal != null
-      ? 'Target keuntungan batch ' + U.rupiah(p.targetProfitTotal)
-      : (p.targetType === 'nominal'
-        ? 'Target keuntungan ' + U.rupiah(p.targetValue)
-        : 'Target margin ' + U.pct(p.targetValue));
+    const targetLabel = p.targetProfitPercent != null && p.targetProfitPercent !== ''
+      ? 'Target keuntungan ' + U.pct(p.targetProfitPercent) + ' dari HPP'
+      : (p.targetProfitTotal != null
+        ? 'Target keuntungan batch ' + U.rupiah(p.targetProfitTotal)
+        : (p.targetType === 'nominal'
+          ? 'Target keuntungan ' + U.rupiah(p.targetValue)
+          : 'Target margin ' + U.pct(p.targetValue)));
     const meta = (qty > 0 ? U.number(qty) + ' unit per batch · ' : '') + 'disimpan ' + U.dateShort(p.createdAt);
 
     const row = (label, value, cls) =>

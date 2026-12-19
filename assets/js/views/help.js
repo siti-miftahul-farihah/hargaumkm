@@ -5,11 +5,11 @@ window.Views = window.Views || {};
   const FAQS = [
     {
       q: 'Bagaimana cara menghitung harga jual yang benar?',
-      a: 'Jumlahkan modal produk, kemasan, biaya operasional, dan ongkir. Lalu tentukan target margin dan komisi marketplace. HargaUMKM menghitung harga jual yang menutup semua biaya sekaligus mencapai target keuntungan Anda.'
+      a: 'Jumlahkan modal produk, kemasan, biaya operasional, dan ongkir. Lalu tentukan target keuntungan dalam persen dari HPP (total biaya produksi). HargaUMKM menghitung nominal keuntungan dan harga jual yang menutup semua biaya sekaligus mencapai target tersebut.'
     },
     {
-      q: 'Apa bedanya target margin persen dan nominal?',
-      a: 'Target margin persen dihitung dari harga jual, misalnya margin 30% berarti keuntungan adalah 30% dari harga jual. Target nominal adalah jumlah rupiah keuntungan yang ingin Anda dapat per unit, misalnya Rp 25.000.'
+      q: 'Bagaimana target keuntungan persen dihitung?',
+      a: 'Pada kalkulator Hitung Harga Jual, target keuntungan adalah markup dari HPP. Contoh: target 30% berarti keuntungan = HPP × 30%, dan harga jual = HPP + keuntungan. Nominal keuntungan serta harga jual per satuan muncul otomatis. Margin yang tampil di laporan adalah keuntungan dibagi harga jual, sehingga angkanya bisa berbeda dari target markup.'
     },
     {
       q: 'Bagaimana komisi marketplace diperhitungkan?',
@@ -17,7 +17,7 @@ window.Views = window.Views || {};
     },
     {
       q: 'Kenapa harga jual yang dihasilkan terlihat tinggi?',
-      a: 'Harga jual menutup seluruh biaya yang Anda masukkan, termasuk komisi dan ongkir. Jika terasa tinggi, periksa kembali biaya operasional atau target margin. Anda juga bisa menurunkan target margin dan melihat dampaknya lewat simulasi promo.'
+      a: 'Harga jual menutup seluruh biaya yang Anda masukkan, termasuk komisi dan ongkir. Jika terasa tinggi, periksa kembali biaya operasional atau target keuntungan. Anda juga bisa menurunkan target keuntungan dan melihat dampaknya lewat simulasi promo.'
     },
     {
       q: 'Apakah data saya tersimpan dengan aman?',
@@ -79,7 +79,7 @@ window.Views = window.Views || {};
               '<h2 class="text-[14px] font-bold text-slate-900">Panduan cepat</h2>' +
               '<div class="mt-4 grid sm:grid-cols-3 gap-3">' +
                 [
-                  ['calculator', 'Hitung harga', 'Masukkan biaya dan target margin di kalkulator.', '#/app/kalkulator'],
+                  ['calculator', 'Hitung harga', 'Masukkan biaya dan target keuntungan dari HPP di kalkulator.', '#/app/kalkulator'],
                   ['package', 'Simpan produk', 'Lihat dan edit produk yang sudah dihitung.', '#/app/produk'],
                   ['history', 'Cek riwayat', 'Buka kembali simulasi yang pernah dibuat.', '#/app/riwayat']
                 ].map(([ic, title, desc, href]) =>

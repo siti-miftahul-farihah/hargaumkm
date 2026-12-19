@@ -16,7 +16,7 @@ Akun demo berstatus Premium dengan produk dan riwayat contoh. Data akun demo ter
 - Registrasi, login, akun demo, dan lupa kata sandi
 - Dashboard ringkasan usaha
 - Kelola produk: tambah, lihat detail, edit, hapus, dan cari
-- Hitung HPP batch dengan modal bahan, jumlah hasil produksi, biaya kemasan, operasional, ongkir, dan target keuntungan total
+- Hitung HPP batch dengan modal bahan, jumlah hasil produksi, biaya kemasan, operasional, ongkir, dan target keuntungan persen dari HPP
 - Rincian bahan mentah/resep dengan konversi satuan dan total biaya bahan terpakai otomatis
 - Simulasi promo dan kalkulator batas diskon aman (Premium)
 - Perbandingan keuntungan antar produk (Premium)

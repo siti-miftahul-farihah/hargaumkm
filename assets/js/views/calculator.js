@@ -53,7 +53,7 @@ window.Views = window.Views || {};
       packaging: '',
       operational: '',
       shipping: '',
-      targetProfitTotal: '',
+      targetProfitPercent: '',
       materials: []
     };
   };
@@ -63,9 +63,17 @@ window.Views = window.Views || {};
     const qty = product.productionQty == null || product.productionQty === ''
       ? 1
       : product.productionQty;
-    const target = product.targetProfitTotal == null || product.targetProfitTotal === ''
-      ? (product.profit == null ? '' : product.profit)
-      : product.targetProfitTotal;
+    let target = product.targetProfitPercent;
+    if (target == null || target === '') {
+      const batchCost = U.toNum(product.modal) + U.toNum(product.packaging) +
+        U.toNum(product.operational) + U.toNum(product.shipping);
+      const batchProfit = product.targetProfitTotal == null
+        ? U.toNum(product.profit) * (Number(qty) || 1)
+        : U.toNum(product.targetProfitTotal);
+      target = batchCost > 0 && batchProfit > 0
+        ? Math.round((batchProfit / batchCost) * 1000000) / 10000
+        : '';
+    }
     const materials = normalizeMaterials(product.materials);
     const summary = Calc.materialSummary(materials);
     let method = product.materialMethod === 'materials' ? 'materials' : 'manual';
@@ -86,7 +94,7 @@ window.Views = window.Views || {};
       packaging: String(product.packaging == null ? '' : product.packaging),
       operational: String(product.operational == null ? '' : product.operational),
       shipping: String(product.shipping == null ? '' : product.shipping),
-      targetProfitTotal: String(target == null ? '' : target),
+      targetProfitPercent: String(target == null ? '' : target),
       materials: materials
     };
   };
@@ -128,6 +136,31 @@ window.Views = window.Views || {};
     );
   }
 
+  function percentField(field, text, value, opts) {
+    const o = opts || {};
+    const id = 'calc-' + field;
+    const input =
+      '<div class="calc-input-wrap">' +
+        '<input id="' + id + '" class="calc-input calc-input-percent" type="number" min="0" step="any" inputmode="decimal" ' +
+          'autocomplete="off" data-calc-field="' + field + '" ' +
+          'value="' + U.esc(value == null ? '' : value) + '" placeholder="Contoh: 30">' +
+        '<span class="calc-suffix">%</span>' +
+      '</div>';
+    const labelBlock = o.badge
+      ? '<div class="calc-label-line">' + label(field, text, o) + o.badge + '</div>'
+      : label(field, text, o);
+
+    return (
+      '<div>' +
+        labelBlock +
+        (o.button
+          ? '<div class="calc-money-row">' + input + o.button + '</div>'
+          : input) +
+        hint(o.hint) +
+      '</div>'
+    );
+  }
+
   function resultTile(title, value, sub) {
     return (
       '<div class="calc-result-tile">' +
@@ -143,6 +176,7 @@ window.Views = window.Views || {};
     const res = Calc.batch(d);
     const editing = !!d.editId;
     const qtyReady = res.hasQty;
+    const targetPct = U.pct(res.targetProfitPercent, 1);
 
     return (
       '<div class="calc-card calc-result-card">' +
@@ -164,7 +198,7 @@ window.Views = window.Views || {};
             resultTile(
               'Harga Jual Total',
               U.rupiah(res.totalPrice),
-              'Total biaya + target keuntungan'
+              'Total biaya + keuntungan ' + U.rupiah(res.targetProfit)
             ) +
           '</div>' +
 
@@ -175,15 +209,20 @@ window.Views = window.Views || {};
             '</div>' +
             '<div class="calc-green-divider"></div>' +
             '<div class="calc-green-row">' +
-              '<span class="calc-green-label">Target Keuntungan Bersih</span>' +
+              '<span class="calc-green-label">Keuntungan per Satuan</span>' +
+              '<span id="calc-unit-profit" class="calc-green-value num">' + (qtyReady ? U.rupiah(res.unitProfit) : '—') + '</span>' +
+            '</div>' +
+            '<div class="calc-green-divider"></div>' +
+            '<div class="calc-green-row">' +
+              '<span class="calc-green-label">Keuntungan Total (Batch)</span>' +
               '<span id="calc-target-profit" class="calc-green-value num">' + U.rupiah(res.targetProfit) + '</span>' +
             '</div>' +
-            (qtyReady ? '' : '<p class="calc-green-hint">Isi jumlah hasil produksi terlebih dahulu untuk melihat harga jual per satuan.</p>') +
+            (qtyReady ? '' : '<p class="calc-green-hint">Isi jumlah hasil produksi terlebih dahulu untuk melihat harga jual dan keuntungan per satuan.</p>') +
           '</div>' +
 
           '<div class="calc-result-note">' +
             U.icon('info', 'w-4 h-4 shrink-0') +
-            '<span>Semua biaya dihitung untuk satu batch. Target keuntungan juga untuk satu batch produksi.' +
+            '<span>Target keuntungan ' + targetPct + ' dihitung dari HPP (total biaya satu batch). Harga jual = HPP + keuntungan.' +
               (res.materialMethod === 'materials' ? ' Modal bahan memakai total biaya bahan terpakai.' : '') +
             '</span>' +
           '</div>' +
@@ -293,14 +332,14 @@ window.Views = window.Views || {};
                 hint: 'Isi jika Anda menanggung ongkir atau biaya tambahan.'
               }) +
 
-              moneyField('targetProfitTotal', 'Target Keuntungan Total', d.targetProfitTotal, {
+              percentField('targetProfitPercent', 'Target Keuntungan (%)', d.targetProfitPercent, {
                 required: true,
-                hint: 'Target keuntungan untuk satu kali proses produksi atau satu batch, bukan per unit.'
+                hint: 'Persentase keuntungan dihitung dari HPP (total biaya satu batch). Contoh: 30% berarti keuntungan 30% dari HPP.'
               }) +
 
               '<div class="calc-info-box">' +
                 U.icon('info', 'w-4 h-4 shrink-0') +
-                '<p>Semua biaya di atas dihitung untuk satu batch. Harga jual per satuan dihitung otomatis dari harga jual total dibagi jumlah hasil produksi.</p>' +
+                '<p>Semua biaya di atas dihitung untuk satu batch. Target keuntungan dihitung dari HPP, lalu harga jual per satuan dibagi otomatis sesuai jumlah hasil produksi.</p>' +
               '</div>' +
             '</div>' +
           '</form>' +
@@ -685,9 +724,16 @@ window.Views = window.Views || {};
       return;
     }
 
-    if (String(d.targetProfitTotal == null ? '' : d.targetProfitTotal).trim() === '') {
-      U.toast('Target keuntungan total wajib diisi.', 'error');
-      const input = document.getElementById('calc-targetProfitTotal');
+    const targetRaw = String(d.targetProfitPercent == null ? '' : d.targetProfitPercent).trim();
+    if (targetRaw === '') {
+      U.toast('Target keuntungan (%) wajib diisi.', 'error');
+      const input = document.getElementById('calc-targetProfitPercent');
+      if (input) input.focus();
+      return;
+    }
+    if (U.toNum(targetRaw) < 0) {
+      U.toast('Target keuntungan (%) tidak boleh negatif.', 'error');
+      const input = document.getElementById('calc-targetProfitPercent');
       if (input) input.focus();
       return;
     }
@@ -723,12 +769,13 @@ window.Views = window.Views || {};
       packaging: res.packaging,
       operational: res.operational,
       shipping: res.shipping,
+      targetProfitPercent: res.targetProfitPercent,
       targetProfitTotal: res.targetProfit,
       materials: materials,
       commissionType: 'nominal',
       commissionValue: 0,
-      targetType: 'nominal',
-      targetValue: res.unitProfit,
+      targetType: 'markup',
+      targetValue: res.targetProfitPercent,
       roundTo: 0,
       price: res.unitPrice,
       costBase: res.unitCost,
@@ -767,6 +814,7 @@ window.Views = window.Views || {};
         price: res.unitPrice,
         profit: res.unitProfit,
         margin: res.margin,
+        targetProfitPercent: res.targetProfitPercent,
         discount: null,
         createdAt: new Date().toISOString()
       };

@@ -144,6 +144,22 @@ window.Store = (function () {
       product.targetProfitTotal = product.targetProfitTotal == null
         ? Number(product.profit) || 0
         : Number(product.targetProfitTotal) || 0;
+      if (product.targetProfitPercent == null || product.targetProfitPercent === '') {
+        const batchCost = (Number(product.modal) || 0) + (Number(product.packaging) || 0) +
+          (Number(product.operational) || 0) + (Number(product.shipping) || 0);
+        const batchProfit = Number(product.targetProfitTotal) || 0;
+        if (product.targetType === 'markup' && product.targetValue != null && product.targetValue !== '') {
+          product.targetProfitPercent = Number(product.targetValue) || 0;
+        } else if (batchCost > 0 && batchProfit > 0) {
+          product.targetProfitPercent = Math.round((batchProfit / batchCost) * 1000000) / 10000;
+        } else if ((Number(product.costBase) || 0) > 0 && (Number(product.profit) || 0) > 0) {
+          product.targetProfitPercent = Math.round(((Number(product.profit) || 0) / (Number(product.costBase) || 0)) * 1000000) / 10000;
+        } else {
+          product.targetProfitPercent = 0;
+        }
+      } else {
+        product.targetProfitPercent = Number(product.targetProfitPercent) || 0;
+      }
       product.materials = Array.isArray(product.materials) ? product.materials : [];
 
       /*
@@ -221,15 +237,21 @@ window.Store = (function () {
 
   function makeProduct(def, id, createdAt) {
     const calc = Calc.price(def);
+    const targetProfitPercent = calc.costBase > 0
+      ? Math.round((calc.profit / calc.costBase) * 1000000) / 10000
+      : 0;
     return Object.assign({}, def, {
       id,
       createdAt,
       productionQty: 1,
+      targetProfitPercent,
       targetProfitTotal: calc.profit,
       materialMethod: 'manual',
       materialPurchaseTotal: 0,
       materialUsedTotal: 0,
       materials: [],
+      targetType: 'markup',
+      targetValue: targetProfitPercent,
       price: calc.price,
       costBase: calc.costBase,
       commission: calc.commission,

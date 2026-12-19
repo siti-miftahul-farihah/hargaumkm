@@ -284,7 +284,7 @@ window.Views = window.Views || {};
               '<div class="mt-10 grid md:grid-cols-3 gap-8 md:gap-6">' +
                 [
                   ['01', 'Masukkan biaya', 'Catat modal, kemasan, biaya operasional, ongkir, dan komisi marketplace Anda.', 'bg-brand-50 text-brand-600 border-brand-100'],
-                  ['02', 'Tentukan target', 'Pilih target keuntungan dalam nominal atau persentase margin. Harga jual langsung muncul.', 'bg-amber-50 text-amber-600 border-amber-100'],
+                  ['02', 'Tentukan target', 'Tentukan target keuntungan dalam persen dari HPP. Nominal keuntungan dan harga jual langsung muncul.', 'bg-amber-50 text-amber-600 border-amber-100'],
                   ['03', 'Simpan & pantau', 'Simpan produk, bandingkan margin, dan ekspor laporan saat dibutuhkan.', 'bg-emerald-50 text-emerald-600 border-emerald-100']
                 ].map(([n, t, d, tone], i) =>
                   '<div class="reveal relative" style="transition-delay:' + (i * 70) + 'ms">' +

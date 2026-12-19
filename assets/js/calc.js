@@ -217,7 +217,8 @@ window.Calc = (function () {
    * Kalkulator batch sederhana untuk halaman Hitung Harga Jual.
    * Semua komponen biaya adalah total satu kali produksi (satu batch).
    * Rumus: total biaya = modal + kemasan + operasional + ongkir.
-   * Harga jual total = total biaya + target keuntungan total.
+   * Target keuntungan adalah markup persen dari HPP (total biaya batch).
+   * Harga jual total = total biaya + (total biaya x target%).
    */
   function batch(input) {
     const src = input || {};
@@ -229,9 +230,13 @@ window.Calc = (function () {
     const packaging = money(src.packaging);
     const operational = money(src.operational);
     const shipping = money(src.shipping);
-    const targetProfit = money(src.targetProfitTotal);
     const productionQty = Math.max(0, N(src.productionQty));
     const totalCost = modal + packaging + operational + shipping;
+    const hasPercent = src.targetProfitPercent != null && src.targetProfitPercent !== '';
+    const targetPercent = hasPercent
+      ? Math.max(0, N(src.targetProfitPercent))
+      : (totalCost > 0 ? (Math.max(0, N(src.targetProfitTotal)) / totalCost) * 100 : 0);
+    const targetProfit = Math.round((totalCost * targetPercent) / 100);
     const totalPrice = totalCost + targetProfit;
     const hasQty = productionQty > 0;
     const unitCost = hasQty ? totalCost / productionQty : 0;
@@ -250,6 +255,7 @@ window.Calc = (function () {
       operational,
       shipping,
       productionQty,
+      targetProfitPercent: targetPercent,
       targetProfit,
       totalCost,
       totalPrice,

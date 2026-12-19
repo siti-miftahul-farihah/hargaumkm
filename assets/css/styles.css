@@ -1372,6 +1372,24 @@ select.input {
   white-space: nowrap;
 }
 
+/* Input persentase memakai ruang kanan agar suffix "%" tidak menimpa angka. */
+.calc-input-percent {
+  padding-right: 36px;
+}
+
+.calc-suffix {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .calc-money-row {
   display: flex;
   align-items: stretch;
